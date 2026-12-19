@@ -36,7 +36,7 @@ parts that live outside a shell plugin, and `./setup.sh --remove` takes them out
 | Chrome, radius, clear glass | `Service.qml` | Panels, popups, menus, notifications |
 | Lock screen | `lock/` | Omarchy's own lock service (unchanged copy from 4.6.1) with a clock over the sharp wallpaper. Replaces the separate `tahoe.lock` plugin |
 | Desktop cards | `desktop/` | Greeting, calendar, clock, weather, music and system load on an empty workspace |
-| Bar pills | `bar/BarPills.qml` | A round glass pill behind every bar widget |
+| Bar | `bar/` | A round glass pill behind every bar widget, and rounded symbols (`glyphs.js`) in place of the icon-font ones |
 | Glass rules | `hypr/cupertino.lua` | Blur and window opacity |
 | Theme | `theme/` | Misty Glass: colors and four wallpapers |
 | Icons | `icons/` | Tiles for Omarchy's own apps; apps with a logo keep it. `generate.py` redraws the set |

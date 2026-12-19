@@ -2,8 +2,8 @@
 -- and how see-through windows are. Loaded at the end of ~/.config/hypr/hyprland.lua
 -- so it wins over Omarchy's Glassy toggles.
 hl.config({
-  -- A hair of space between windows (2px a side), none at the screen's edges.
-  general = { gaps_in = 2, gaps_out = 0 },
+  -- A hair of space between windows (1px a side), none at the screen's edges.
+  general = { gaps_in = 1, gaps_out = 0 },
   decoration = {
     blur = { enabled = true, size = 5, passes = 2, brightness = 1.0, contrast = 1.0, vibrancy = 0.35, noise = 0.0, popups = true },
   },

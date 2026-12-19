@@ -1,10 +1,13 @@
 import QtQuick
 import qs.Commons as Commons
+import "glyphs.js" as Glyphs
 
 // Puts a round glass pill behind every widget on this bar. A bar entry of its
 // own that takes no room: it looks up the bar it was placed in and adds one
-// decoration under each widget, touching nothing else. If Omarchy renames what
-// it looks for, the pills simply don't show.
+// decoration under each widget. It also draws the symbols from glyphs.js in
+// place of the icon-font glyphs, following each one's text and color, so state
+// changes show as before. If Omarchy renames what it looks for, the bar keeps
+// its stock look.
 Item {
   id: root
   property var bar: null
@@ -13,6 +16,7 @@ Item {
   implicitHeight: 0
 
   property var pills: []
+  property var extras: []
 
   Component {
     id: pill
@@ -42,12 +46,90 @@ Item {
     }
   }
 
+  // Sits in an OpticalGlyph, over the Text that draws its glyph.
+  Component {
+    id: symbolOverlay
+    Glyph {
+      id: overlay
+      property Item host: parent
+      property var kind: null
+      anchors.fill: parent
+      symbol: host ? Glyphs.find(host.text) : null
+      color: host ? host.color : "white"
+      size: host ? host.paintedSize + 3 : 17
+      visible: symbol !== null
+      Binding {
+        target: overlay.host ? overlay.host.children[0] : null
+        property: "opacity"
+        value: 0
+        when: overlay.symbol !== null
+      }
+    }
+  }
+
+  // A button that had no icon when the bar loaded can get one later.
+  Component {
+    id: lateIcon
+    Item {
+      property var kind: null
+      property Item host: parent
+      Connections {
+        target: host
+        function onIconLabelChanged() { scan.left = 2; scan.restart() }
+      }
+    }
+  }
+
+  // The language code is a text button, so its slot is only as wide as two small
+  // letters. Give it an icon's slot, and letters that read at a glance.
+  Component {
+    id: languageLabel
+    Item {
+      property var kind: null
+      property Item host: parent
+      Binding { target: host; property: "fixedWidth"; value: Commons.Style.bar.iconSlot; when: host && !host.vertical && String(host.text).length <= 3 }
+      Binding { target: host; property: "fontFamily"; value: "Adwaita Sans" }
+      Binding { target: host; property: "fontSize"; value: 12 }
+      Binding { target: host ? host.children[0] : null; property: "font.weight"; value: Font.Bold }
+    }
+  }
+
+  // The AirPods mark is already the real shape, but darkens to near black while
+  // disconnected, which a glass pill swallows. Fade it instead.
+  Component {
+    id: podsTint
+    Item {
+      id: tint
+      property var kind: null
+      property Item host: parent
+      property Item widget: null
+      Binding {
+        target: tint.host
+        property: "color"
+        value: !tint.widget ? "white" : Qt.colorEqual(tint.widget.barIconColor, tint.widget.barForeground)
+          ? tint.widget.barForeground : Commons.Util.alpha(tint.widget.barForeground, 0.5)
+      }
+    }
+  }
+
+  function add(component, host, props) {
+    for (var i = 0; i < extras.length; i++) if (extras[i] && extras[i].host === host && extras[i].kind === component) return
+    var made = component.createObject(host, props || {})
+    if (made) made.kind = component
+    if (made) extras = extras.concat([made])
+  }
+
+  function podsWidget(item) {
+    while (item && !("podsVariant" in item)) item = item.parent
+    return item
+  }
+
   function isHost(item) {
     return "activeItem" in item && "moduleName" in item && "pluginApiId" in item
   }
 
   function walk(item, depth) {
-    if (!item || depth > 14) return
+    if (!item || depth > 24) return
     var kids = item.children
     for (var i = 0; i < kids.length; i++) {
       var kid = kids[i]
@@ -59,6 +141,12 @@ Item {
           if (made) root.pills = root.pills.concat([made])
         }
       }
+      if ("paintedSize" in kid && "debugBounds" in kid && kid.paintedSize > 0) add(symbolOverlay, kid)
+      else if ("iconLabel" in kid && "pressScale" in kid) {
+        add(lateIcon, kid)
+        if (kid.parent && String(kid.parent.moduleName) === "omarchy.keyboard-layout") add(languageLabel, kid)
+      }
+      else if ("variant" in kid && "isMax" in kid && podsWidget(kid)) add(podsTint, kid, { widget: podsWidget(kid) })
       walk(kid, depth + 1)
     }
   }
@@ -67,6 +155,7 @@ Item {
     var top = root
     while (top.parent) top = top.parent
     root.pills = root.pills.filter(function(p) { return !!p })
+    root.extras = root.extras.filter(function(p) { return !!p })
     walk(top, 0)
   }
 
@@ -78,6 +167,7 @@ Item {
     function onLayoutConfigChanged() { scan.left = 4; scan.restart() }
   }
   Component.onDestruction: {
-    for (var i = 0; i < pills.length; i++) if (pills[i] && typeof pills[i].destroy === "function") pills[i].destroy()
+    var made = pills.concat(extras)
+    for (var i = 0; i < made.length; i++) if (made[i] && typeof made[i].destroy === "function") made[i].destroy()
   }
 }

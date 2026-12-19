@@ -455,6 +455,7 @@ Item {
     preset["bar.background-alpha"] = "0.0"
     preset["bar.size-horizontal"] = "34"
     preset["bar.icon-slot"] = "32"
+    preset["bar.status-slot"] = "32"
     preset["bar.icon-canvas"] = "18"
     preset["bar.icon-font"] = "15"
     preset["bar.icon-size"] = "14"
