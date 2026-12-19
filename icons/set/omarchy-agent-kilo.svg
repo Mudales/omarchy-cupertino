@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9cecac"/><stop offset="1" stop-color="#2eb560"/></linearGradient>
+<linearGradient id="gGloss" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+<linearGradient id="gRim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+<radialGradient id="gGlow" cx=".5" cy="1.05" r=".7"><stop stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="34" y="44" width="444" height="444" rx="112" fill="#050a1c" opacity=".14"/>
+<rect x="36" y="38" width="440" height="444" rx="110" fill="#050a1c" opacity=".16"/>
+<rect x="36" y="32" width="440" height="440" rx="110" fill="url(#gBase)"/>
+<rect x="36" y="32" width="440" height="440" rx="110" fill="url(#gGlow)"/>
+<g transform="translate(90 86) scale(0.6484375)">
+  
+  
+  <defs>
+    <linearGradient id="main" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4ecff"/>
+    </linearGradient>
+    <path id="logo" d="M22.5 1.5V22.5H1.5V1.5ZM20.953 3.047H3.047V20.953H20.953ZM14.344 14.648H12.773V17.109L13.828 18.164H16.289V16.594H14.344ZM17.836 14.156 16.781 13.102H14.344V14.648H16.289V16.594H17.836ZM11.227 12.773H9.656V14.344H11.227ZM6.164 16.781 7.219 17.836H11.227V16.289H7.711V12.773H6.164ZM16.078 9.656V7.219L15.023 6.164H12.773V7.711H14.508V9.656H12.773V11.227H17.836V9.656ZM7.711 6.164H6.164V11.227H7.711V9.469H9.656V11.227H11.227V9.469L9.656 7.922H7.711ZM11.227 6.164H9.656V7.922H11.227Z"/>
+  </defs>
+  <g transform="translate(256 256) scale(1.2) translate(-256 -256)">
+    
+    <rect x="76" y="92" width="360" height="328" rx="22" fill="#0a1030" fill-opacity="0.16" transform="translate(0 8)"/>
+    <rect x="76" y="92" width="360" height="328" rx="22" fill="#ffffff" fill-opacity="0.13" stroke="#ffffff" stroke-opacity="0.33" stroke-width="3"/>
+    <g transform="translate(124 124) scale(11)">
+      <use href="#logo" fill="#0a1030" fill-opacity="0.16" transform="translate(0 0.7273)"/>
+      <use href="#logo" fill="url(#main)"/>
+    </g>
+  </g>
+</g>
+<path d="M36 222V142A110 110 0 0 1 146 32H366A110 110 0 0 1 476 142V222Q256 282 36 222Z" fill="url(#gGloss)" opacity=".6"/>
+<rect x="40" y="36" width="432" height="432" rx="106" fill="none" stroke="url(#gRim)" stroke-width="7"/>
+</svg>

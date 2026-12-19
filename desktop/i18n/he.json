@@ -1,0 +1,2 @@
+{ "hello.morning": "בוקר טוב", "hello.noon": "צהריים טובים", "hello.evening": "ערב טוב", "hello.night": "לילה טוב",
+  "lock": "נעילה", "up": "פועל %1", "music.none": "לא מתנגן כלום", "music.hint": "המוזיקה שלך תופיע כאן", "cpu": "מעבד", "ram": "זיכרון", "disk": "דיסק", "humidity": "לחות %1", "feels": "מרגיש כמו %1", "weather.none": "אין נתוני מזג אוויר" }

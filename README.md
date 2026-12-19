@@ -26,6 +26,27 @@ onto `Color.userShellValues` instead: the same override layer
 `~/.config/omarchy/shell.toml` feeds, which means a key you set there yourself
 still wins, and both survive a theme switch.
 
+## Everything in one plugin
+
+Since 2.0 this plugin is the whole desktop style. `./setup.sh` connects the
+parts that live outside a shell plugin, and `./setup.sh --remove` takes them out.
+
+| Part | Where | What it is |
+|------|-------|------------|
+| Chrome, radius, clear glass | `Service.qml` | Panels, popups, menus, notifications |
+| Lock screen | `lock/` | Omarchy's own lock service (unchanged copy from 4.6.1) with a clock over the sharp wallpaper. Replaces the separate `tahoe.lock` plugin |
+| Desktop cards | `desktop/` | Greeting, calendar, clock, weather, music and system load on an empty workspace |
+| Bar | `bar/` | A round glass pill behind every bar widget, and rounded symbols (`glyphs.js`) in place of the icon-font ones |
+| Glass rules | `hypr/cupertino.lua` | Blur and window opacity |
+| Theme | `theme/` | Misty Glass: colors and four wallpapers |
+| Icons | `icons/` | Tiles for Omarchy's own apps; apps with a logo keep it. `generate.py` redraws the set |
+
+Two more settings on this plugin's entry: `glass` (0-1, default 0.35, lower is
+clearer) and `cards` (default true).
+
+After an Omarchy update that changes `shell/plugins/lock/Service.qml`, copy it
+and `FingerprintModel.js` into `lock/` again, so the lock keeps its fixes.
+
 ## Install
 
 ```bash
@@ -38,19 +59,10 @@ added `service` plugin is only instantiated at shell start.
 
 ### The whole style at once
 
-`bootstrap.sh` installs this plugin *and* [Tahoe Lock
-Screen](https://github.com/Mudales/omarchy-tahoe-lock), the macOS-style lock
-screen this look was drawn next to:
-
 ```bash
 git clone https://github.com/Mudales/omarchy-cupertino
 ./omarchy-cupertino/bootstrap.sh
 ```
-
-The clone you run it from is just the installer — both plugins land in
-`~/.config/omarchy/plugins/` as ordinary git checkouts, so `omarchy plugin
-update` keeps working on each of them afterwards. Re-running the script updates
-instead of failing.
 
 Or by hand:
 

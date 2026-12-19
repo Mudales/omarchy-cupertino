@@ -1,24 +1,20 @@
 #!/bin/bash
 
-# Install this desktop style on a fresh Omarchy machine: the Cupertino look
-# plus the Tahoe lock screen it was drawn next to. Both land as ordinary
-# git-managed plugin checkouts, so `omarchy plugin update` keeps working on
-# each of them afterwards.
+# Install this desktop style on a fresh Omarchy machine: the plugin, then
+# setup.sh, which connects its theme, icons, glass rules and bar pills.
 #
 #   git clone https://github.com/Mudales/omarchy-cupertino
 #   ./omarchy-cupertino/bootstrap.sh
 #
-# The clone you run this from is just the installer; the live copies go to
-# ~/.config/omarchy/plugins/. Override either source with CUPERTINO_URL or
-# TAHOE_LOCK_URL in the environment.
+# The clone you run this from is just the installer; the live copy goes to
+# ~/.config/omarchy/plugins/. Override the source with
+# CUPERTINO_URL in the environment.
 
 set -euo pipefail
 
 PLUGINS_DIR="$HOME/.config/omarchy/plugins"
 CUPERTINO_ID="io.github.mudales.cupertino"
-TAHOE_LOCK_ID="tahoe.lock"
 CUPERTINO_URL="${CUPERTINO_URL:-https://github.com/Mudales/omarchy-cupertino}"
-TAHOE_LOCK_URL="${TAHOE_LOCK_URL:-https://github.com/Mudales/omarchy-tahoe-lock}"
 
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
@@ -53,17 +49,16 @@ install_plugin() {
 }
 
 install_plugin "$CUPERTINO_ID" "$CUPERTINO_URL"
-install_plugin "$TAHOE_LOCK_ID" "$TAHOE_LOCK_URL"
 
-echo "==> restarting the shell"
-omarchy restart shell
+echo "==> connecting the theme, icons, glass and bar pills"
+"$PLUGINS_DIR/$CUPERTINO_ID/setup.sh"
 
 cat <<'DONE'
 
-Done. Both plugins are services, so the restart above is what put them live.
+Done.
 
   omarchy-shell lock preview                 check the lock screen safely
   ~/.config/omarchy/shell.json               radius / chrome settings, hot-reloaded
-  omarchy plugin update                      pull later changes to both
+  omarchy plugin update                      pull later changes
 
 DONE
