@@ -3,6 +3,8 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import qs.Commons
+import "lock" as Lock
+import "desktop" as Desktop
 
 // Cupertino — a macOS-flavored look for the Omarchy shell.
 //
@@ -54,6 +56,26 @@ Item {
   // Injected by the shell host.
   property var shell: null
   property var manifest: null
+
+  // The host hands these to whichever plugin stands in for omarchy.lock.
+  property var publishSessionLocked: null
+  property string omarchyPath: ""
+
+  // The lock screen: Omarchy's own lock service, with this plugin's view.
+  Lock.Service {
+    shell: root.shell
+    omarchyPath: root.omarchyPath
+    publishSessionLocked: root.publishSessionLocked
+  }
+
+  property bool cards: true
+  Loader {
+    active: root.cards
+    sourceComponent: Component { Desktop.Cards {} }
+  }
+
+  // How clear the glass is: the tint over what shows through, 0-1.
+  property real glass: 0.35
 
   readonly property string fallbackId: "io.github.mudales.cupertino"
   readonly property string pluginId: (manifest && manifest.id) ? String(manifest.id) : fallbackId
@@ -161,6 +183,8 @@ Item {
     borderGrabArea = intOr(settingOf(entry, "borderGrabArea"), 8)
     // A settings edit has to reach Hyprland even when every value it can read
     // back already matches — the animation is the one it cannot read cheaply.
+    cards = settingOf(entry, "cards") !== false
+    glass = realOr(settingOf(entry, "glass"), 0.35)
     apply(true)
   }
 
@@ -419,6 +443,21 @@ Item {
     // selected menu row. macOS fills the row and leaves it unstroked.
     preset["menu.selected-border-width"] = "0"
     preset["launcher.selected-border-width"] = "0"
+
+    // Clear glass: the surfaces are tinted, and hypr/cupertino.lua frosts them.
+    var glassy = ["popups", "tooltip", "notifications", "menu", "launcher", "polkit"]
+    for (var g = 0; g < glassy.length; g++)
+      preset[glassy[g] + ".background-alpha"] = String(glassy[g] === "menu" || glassy[g] === "launcher" ? Math.min(1, root.glass + 0.2) : Math.min(1, root.glass + 0.25))
+    preset["menu.scrim-alpha"] = "0.08"
+    preset["launcher.scrim-alpha"] = "0.08"
+
+    // The bar is clear, its widgets sit in glass pills (bar/BarPills.qml).
+    preset["bar.background-alpha"] = "0.0"
+    preset["bar.size-horizontal"] = "34"
+    preset["bar.icon-slot"] = "32"
+    preset["bar.icon-canvas"] = "18"
+    preset["bar.icon-font"] = "15"
+    preset["bar.icon-size"] = "14"
 
     // Controls carry their state in the fill, the way macOS draws segmented
     // controls and fields. Focus keeps a ring — it is the keyboard's only cue.

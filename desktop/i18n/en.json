@@ -1,0 +1,2 @@
+{ "hello.morning": "Good morning", "hello.noon": "Good afternoon", "hello.evening": "Good evening", "hello.night": "Good night",
+  "lock": "Lock", "up": "up %1", "music.none": "Nothing playing", "music.hint": "Your music will show here", "cpu": "CPU", "ram": "RAM", "disk": "Disk", "humidity": "Humidity %1", "feels": "Feels like %1", "weather.none": "Weather unavailable" }
